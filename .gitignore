@@ -1,0 +1,30 @@
+# 依赖与构建产物
+node_modules/
+dist/
+build/
+
+# 本地环境变量与密钥（切勿提交）
+.env
+.env.*
+!.env.example
+run_claude.bat
+*.key
+*.pem
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 调试与临时页面
+debug_login.html
+user/index_debug.html
+test_*.html
+
+# 日志与缓存
+*.log
+npm-debug.log*
+.cache/

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>服装智能搭配与管理系统</title>
+    <link rel="stylesheet" href="./lib/bootstrap.min.css">
+    <link rel="stylesheet" href="./lib/fontawesome-all.min.css">
+    <link rel="stylesheet" href="./css/main.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-tshirt"></i> 服装智能搭配系统
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">功能特色</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#demo">演示</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-outline-light ms-2" href="login.html">
+                            <i class="fas fa-sign-in-alt"></i> 登录
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-light ms-2" href="register.html">
+                            <i class="fas fa-user-plus"></i> 注册
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主横幅 -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <h1 class="display-4 fw-bold text-white mb-4">
+                            智能服装搭配管理系统
+                        </h1>
+                        <p class="lead text-white mb-4">
+                            基于人工智能的服装搭配推荐系统，帮助您轻松找到完美穿搭方案
+                        </p>
+                        <div class="d-flex gap-3">
+                            <a href="register.html" class="btn btn-light btn-lg">
+                                <i class="fas fa-rocket"></i> 开始体验
+                            </a>
+                            <a href="#features" class="btn btn-outline-light btn-lg">
+                                <i class="fas fa-info-circle"></i> 了解更多
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-image text-center">
+                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&h=600&fit=crop"
+                             alt="服装搭配" class="img-fluid rounded-3 shadow-lg">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 功能特色 -->
+    <section id="features" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">核心功能</h2>
+                <p class="lead text-muted">专业、智能、便捷的服装管理解决方案</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card text-center p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-tags fa-3x text-primary"></i>
+                        </div>
+                        <h4>商品标签化</h4>
+                        <p class="text-muted">为每件服装添加详细的结构化标签，实现精准分类管理</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card text-center p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-magic fa-3x text-success"></i>
+                        </div>
+                        <h4>智能搭配</h4>
+                        <p class="text-muted">基于AI算法的智能搭配推荐，提供专业的穿搭建议</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card text-center p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-eye fa-3x text-info"></i>
+                        </div>
+                        <h4>虚拟试穿</h4>
+                        <p class="text-muted">在线预览搭配效果，生成专业的服装组合方案</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card text-center p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-history fa-3x text-warning"></i>
+                        </div>
+                        <h4>历史记录</h4>
+                        <p class="text-muted">完整记录搭配历史，随时回顾和重新搭配</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 演示区域 -->
+    <section id="demo" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">系统演示</h2>
+                <p class="lead text-muted">快速了解系统功能和使用方法</p>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="demo-card">
+                        <div class="demo-header bg-primary text-white p-3">
+                            <h5><i class="fas fa-user-cog"></i> 管理员功能</h5>
+                        </div>
+                        <div class="demo-body p-4">
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-check text-success"></i> 商品信息管理</li>
+                                <li class="mb-2"><i class="fas fa-check text-success"></i> 标签系统配置</li>
+                                <li class="mb-2"><i class="fas fa-check text-success"></i> 用户权限管理</li>
+                                <li class="mb-2"><i class="fas fa-check text-success"></i> 数据统计分析</li>
+                                <li class="mb-2"><i class="fas fa-check text-success"></i> 系统配置管理</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 mb-4">
+                    <div class="demo-card">
+                        <div class="demo-header bg-success text-white p-3">
+                            <h5><i class="fas fa-users"></i> 用户功能</h5>
+                        </div>
+                        <div class="demo-body p-4">
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-check text-success"></i> 浏览和筛选商品</li>
+                                <li class="mb-2"><i class="fas fa-check text-success"></i> 创建搭配方案</li>
+                                <li class="mb-2"><i class="fas fa-check text-success"></i> 智能推荐功能</li>
+                                <li class="mb-2"><i class="fas fa-check text-success"></i> 搭配历史管理</li>
+                                <li class="mb-2"><i class="fas fa-check text-success"></i> 个人中心管理</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>服装智能搭配与管理系统</h5>
+                    <p class="text-muted">专业的服装管理解决方案</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="text-muted">
+                        © 2024 Fashion Smart Fitting System.
+                        <br>基于 HTML5 + CSS3 + JavaScript 构建
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="lib/bootstrap.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/core/StorageManager.js"></script>
+    <script src="js/core/AuthService.js"></script>
+    <script src="js/core/ProductService.js"></script>
+    <script src="js/core/FittingService.js"></script>
+    <script src="js/core/Utils.js"></script>
+    <script src="assets/data/init-data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

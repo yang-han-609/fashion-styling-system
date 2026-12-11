@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户注册 - 服装智能搭配系统</title>
+    <link rel="stylesheet" href="./lib/bootstrap.min.css">
+    <link rel="stylesheet" href="./lib/fontawesome-all.min.css">
+    <link rel="stylesheet" href="./css/main.css">
+    <link rel="stylesheet" href="./css/components.css">
+</head>
+<body class="bg-light">
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-tshirt"></i> 服装智能搭配系统
+            </a>
+        </div>
+    </nav>
+
+    <!-- 注册表单 -->
+    <div class="container">
+        <div class="row justify-content-center align-items-center min-vh-100 py-5">
+            <div class="col-md-6 col-lg-5">
+                <div class="card shadow-lg">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-user-plus fa-4x text-primary mb-3"></i>
+                            <h3>用户注册</h3>
+                            <p class="text-muted">创建您的账户，开始智能搭配之旅</p>
+                        </div>
+
+                        <form id="registerForm" novalidate>
+                            <!-- 基本信息 -->
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label for="username" class="form-label">用户名 *</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                        <input type="text" class="form-control" id="username"
+                                               placeholder="请输入用户名" required>
+                                    </div>
+                                    <div class="invalid-feedback">请输入3-20位字符的用户名</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="name" class="form-label">真实姓名 *</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-id-card"></i></span>
+                                        <input type="text" class="form-control" id="name"
+                                               placeholder="请输入真实姓名" required>
+                                    </div>
+                                    <div class="invalid-feedback">请输入真实姓名</div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="email" class="form-label">邮箱地址 *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                    <input type="email" class="form-control" id="email"
+                                           placeholder="请输入邮箱地址" required>
+                                </div>
+                                <div class="invalid-feedback">请输入有效的邮箱地址</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">手机号码</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                                    <input type="tel" class="form-control" id="phone"
+                                           placeholder="请输入手机号码">
+                                </div>
+                                <div class="invalid-feedback">请输入有效的手机号码</div>
+                            </div>
+
+                            <!-- 密码设置 -->
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label for="password" class="form-label">密码 *</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                        <input type="password" class="form-control" id="password"
+                                               placeholder="请输入密码" required>
+                                        <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                    <div class="invalid-feedback">密码至少6位，包含字母和数字</div>
+                                    <div class="form-text">
+                                        密码强度：<span id="passwordStrength" class="text-muted">未输入</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="confirmPassword" class="form-label">确认密码 *</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                        <input type="password" class="form-control" id="confirmPassword"
+                                               placeholder="请再次输入密码" required>
+                                    </div>
+                                    <div class="invalid-feedback">两次密码输入不一致</div>
+                                </div>
+                            </div>
+
+                            <!-- 用户协议 -->
+                            <div class="mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                                    <label class="form-check-label" for="agreeTerms">
+                                        我已阅读并同意 <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">用户协议</a> 和 <a href="#" data-bs-toggle="modal" data-bs-target="#privacyModal">隐私政策</a>
+                                    </label>
+                                    <div class="invalid-feedback">请同意用户协议和隐私政策</div>
+                                </div>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-user-plus"></i> 立即注册
+                                </button>
+                            </div>
+
+                            <div class="mt-4 text-center">
+                                <p class="mb-0">已有账户？ <a href="login.html" class="text-decoration-none">立即登录</a></p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- 注册优势 -->
+                <div class="mt-4">
+                    <div class="card">
+                        <div class="card-header bg-success text-white">
+                            <h6 class="mb-0"><i class="fas fa-star"></i> 注册后您将获得</h6>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> 智能搭配推荐服务</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> 个人搭配历史记录</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> 专属搭配方案保存</li>
+                                <li class="mb-0"><i class="fas fa-check text-success me-2"></i> 搭配方案分享功能</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 用户协议模态框 -->
+    <div class="modal fade" id="termsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">用户协议</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>1. 服务条款</h6>
+                    <p>欢迎使用服装智能搭配与管理系统。本协议是您与服装智能搭配系统之间关于使用本服务的法律协议。</p>
+
+                    <h6>2. 账户注册</h6>
+                    <p>您需要提供真实、准确、完整的个人信息进行注册。您有责任维护账户的安全，并对账户下的所有活动承担责任。</p>
+
+                    <h6>3. 隐私保护</h6>
+                    <p>我们重视您的隐私保护，将按照隐私政策处理您的个人信息。</p>
+
+                    <h6>4. 服务使用</h6>
+                    <p>您可以使用系统提供的服装搭配、推荐、存储等服务，但不得用于商业用途或违法违规活动。</p>
+
+                    <h6>5. 知识产权</h6>
+                    <p>系统的所有内容受知识产权法保护，未经许可不得复制、传播或商业使用。</p>
+
+                    <h6>6. 免责声明</h6>
+                    <p>系统仅提供搭配建议，实际穿着效果可能因个人体型、肤色等因素而有所不同。</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">我已了解</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 隐私政策模态框 -->
+    <div class="modal fade" id="privacyModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">隐私政策</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>1. 信息收集</h6>
+                    <p>我们收集您主动提供的注册信息、搭配记录等，以提供个性化服务。</p>
+
+                    <h6>2. 信息使用</h6>
+                    <p>收集的信息将用于：</p>
+                    <ul>
+                        <li>提供和改进我们的服务</li>
+                        <li>个性化推荐和用户体验优化</li>
+                        <li>客户服务和支持</li>
+                    </ul>
+
+                    <h6>3. 信息存储</h6>
+                    <p>您的所有数据都存储在浏览器本地，我们不会收集或上传您的个人信息到服务器。</p>
+
+                    <h6>4. 信息安全</h6>
+                    <p>我们采用加密技术保护您的密码和个人信息安全。</p>
+
+                    <h6>5. Cookie使用</h6>
+                    <p>系统使用LocalStorage来存储您的偏好设置和登录状态。</p>
+
+                    <h6>6. 联系我们</h6>
+                    <p>如有任何隐私相关问题，请通过邮件联系我们：support@fashion-system.com</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">我已了解</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 消息提示模态框 -->
+    <div class="modal fade" id="messageModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="messageModalTitle">提示</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="messageModalBody">
+                    消息内容
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">确定</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="lib/bootstrap.min.js"></script>
+    <script src="lib/crypto-js.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/core/StorageManager.js"></script>
+    <script src="js/core/AuthService.js"></script>
+    <script src="js/core/Utils.js"></script>
+    <script src="assets/data/init-data.js"></script>
+    <script src="js/pages/register.js"></script>
+</body>
+</html>

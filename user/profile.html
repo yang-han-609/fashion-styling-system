@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人中心 - 服装智能搭配系统</title>
+    <link rel="stylesheet" href="../lib/bootstrap.min.css">
+    <link rel="stylesheet" href="../lib/fontawesome-all.min.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <i class="fas fa-tshirt"></i> 服装智能搭配系统
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">搭配中心</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="history.html">搭配历史</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="profile.html">个人中心</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                            <img src="../assets/images/default-avatar.png" alt="用户头像" class="rounded-circle me-2" width="30" height="30">
+                            <span id="navUsername">用户</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>个人资料</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>设置</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logoutBtn"><i class="fas fa-sign-out-alt me-2"></i>退出登录</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容区 -->
+    <div class="container py-4">
+        <!-- 页面标题 -->
+        <div class="text-center mb-5">
+            <h1 class="display-5 fw-bold">个人中心</h1>
+            <p class="lead text-muted">管理您的个人信息和偏好设置</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- 左侧：个人资料表单 -->
+            <div class="col-lg-8">
+                <!-- 基本信息 -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-user me-2"></i>基本信息
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="profileForm" novalidate>
+                            <!-- 头像上传 -->
+                            <div class="text-center mb-4">
+                                <div class="avatar-upload">
+                                    <img src="../assets/images/default-avatar.png" alt="用户头像"
+                                         class="rounded-circle avatar-preview" id="avatarPreview" width="120" height="120">
+                                    <div class="avatar-upload-overlay">
+                                        <i class="fas fa-camera"></i>
+                                        <span>更换头像</span>
+                                    </div>
+                                    <input type="file" id="avatarInput" accept="image/*" style="display: none;">
+                                </div>
+                                <small class="text-muted">支持 JPG、PNG 格式，建议尺寸 200x200</small>
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="username" class="form-label">用户名</label>
+                                    <input type="text" class="form-control" id="username" readonly>
+                                    <div class="form-text">用户名不可修改</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="realName" class="form-label">真实姓名</label>
+                                    <input type="text" class="form-control" id="realName" required>
+                                    <div class="invalid-feedback">请输入真实姓名</div>
+                                </div>
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label">邮箱地址</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                        <input type="email" class="form-control" id="email" required>
+                                    </div>
+                                    <div class="invalid-feedback">请输入有效的邮箱地址</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="phone" class="form-label">手机号码</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                                        <input type="tel" class="form-control" id="phone">
+                                    </div>
+                                    <div class="invalid-feedback">请输入有效的手机号码</div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="bio" class="form-label">个人简介</label>
+                                <textarea class="form-control" id="bio" rows="3"
+                                          placeholder="介绍一下您自己..."></textarea>
+                            </div>
+
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <button type="button" class="btn btn-outline-secondary" id="cancelBtn">取消</button>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save me-2"></i>保存信息
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- 安全设置 -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-lock me-2"></i>安全设置
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="passwordForm" novalidate>
+                            <div class="mb-3">
+                                <label for="currentPassword" class="form-label">当前密码</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                    <input type="password" class="form-control" id="currentPassword" required>
+                                    <button class="btn btn-outline-secondary" type="button" id="toggleCurrentPassword">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="invalid-feedback">请输入当前密码</div>
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="newPassword" class="form-label">新密码</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                        <input type="password" class="form-control" id="newPassword" required>
+                                        <button class="btn btn-outline-secondary" type="button" id="toggleNewPassword">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                    <div class="invalid-feedback">新密码至少6位，包含字母和数字</div>
+                                    <div class="form-text">
+                                        密码强度：<span id="passwordStrength" class="text-muted">未输入</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="confirmPassword" class="form-label">确认新密码</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                        <input type="password" class="form-control" id="confirmPassword" required>
+                                        <button class="btn btn-outline-secondary" type="button" id="toggleConfirmPassword">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                    <div class="invalid-feedback">两次密码输入不一致</div>
+                                </div>
+                            </div>
+
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <button type="submit" class="btn btn-warning">
+                                    <i class="fas fa-key me-2"></i>修改密码
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- 偏好设置 -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-cog me-2"></i>偏好设置
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="preferencesForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="theme" class="form-label">主题风格</label>
+                                    <select class="form-select" id="theme">
+                                        <option value="light">浅色主题</option>
+                                        <option value="dark">深色主题</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="language" class="form-label">语言设置</label>
+                                    <select class="form-select" id="language">
+                                        <option value="zh-CN">简体中文</option>
+                                        <option value="en-US">English</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="mt-4">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="notifications" checked>
+                                    <label class="form-check-label" for="notifications">
+                                        接收系统通知
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="mt-3">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="emailNotifications" checked>
+                                    <label class="form-check-label" for="emailNotifications">
+                                        接收邮件通知
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="mt-3">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="autoSave" checked>
+                                    <label class="form-check-label" for="autoSave">
+                                        自动保存搭配方案
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fas fa-save me-2"></i>保存偏好
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧：统计信息和快捷操作 -->
+            <div class="col-lg-4">
+                <!-- 用户统计 -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-chart-bar me-2"></i>我的统计
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="text-center mb-3">
+                            <img src="../assets/images/default-avatar.png" alt="用户头像"
+                                 class="rounded-circle mb-3" width="80" height="80">
+                            <h6 id="profileUsername">用户名</h6>
+                            <p class="text-muted mb-2" id="profileEmail">user@example.com</p>
+                            <span class="badge bg-primary" id="profileRole">普通用户</span>
+                        </div>
+
+                        <hr>
+
+                        <div class="row text-center">
+                            <div class="col-4">
+                                <div class="small text-muted">搭配数</div>
+                                <div class="fw-bold" id="userFittings">0</div>
+                            </div>
+                            <div class="col-4">
+                                <div class="small text-muted">收藏数</div>
+                                <div class="fw-bold" id="userFavorites">0</div>
+                            </div>
+                            <div class="col-4">
+                                <div class="small text-muted">分享数</div>
+                                <div class="fw-bold" id="userShares">0</div>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <div class="mb-2">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="small">注册时间</span>
+                                <span class="small" id="joinDate">-</span>
+                            </div>
+                        </div>
+                        <div class="mb-2">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="small">最后登录</span>
+                                <span class="small" id="lastLoginDate">-</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="small">账户状态</span>
+                                <span class="badge bg-success">正常</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 快捷操作 -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-bolt me-2"></i>快捷操作
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <a href="index.html" class="btn btn-primary">
+                                <i class="fas fa-plus me-2"></i>创建新搭配
+                            </a>
+                            <a href="history.html" class="btn btn-outline-primary">
+                                <i class="fas fa-history me-2"></i>查看搭配历史
+                            </a>
+                            <button class="btn btn-outline-info" id="exportDataBtn">
+                                <i class="fas fa-download me-2"></i>导出我的数据
+                            </button>
+                            <button class="btn btn-outline-warning" id="clearCacheBtn">
+                                <i class="fas fa-broom me-2"></i>清除缓存
+                            </button>
+                            <button class="btn btn-outline-danger" id="deleteAccountBtn">
+                                <i class="fas fa-trash me-2"></i>删除账户
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 系统信息 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-info-circle me-2"></i>系统信息
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-2">
+                            <div class="d-flex justify-content-between">
+                                <span class="small">系统版本</span>
+                                <span class="small text-muted">v1.0.0</span>
+                            </div>
+                        </div>
+                        <div class="mb-2">
+                            <div class="d-flex justify-content-between">
+                                <span class="small">浏览器</span>
+                                <span class="small text-muted" id="browserInfo">-</span>
+                            </div>
+                        </div>
+                        <div class="mb-2">
+                            <div class="d-flex justify-content-between">
+                                <span class="small">存储使用</span>
+                                <span class="small text-muted" id="storageUsage">-</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="d-flex justify-content-between">
+                                <span class="small">最后更新</span>
+                                <span class="small text-muted">2024-12-04</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 删除账户确认模态框 -->
+    <div class="modal fade" id="deleteAccountModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-danger">删除账户</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>警告：</strong>删除账户是不可逆操作，您的所有数据将被永久删除！
+                    </div>
+
+                    <p>请输入您的密码以确认删除账户：</p>
+                    <div class="mb-3">
+                        <label for="deletePassword" class="form-label">密码</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                            <input type="password" class="form-control" id="deletePassword" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="confirmDelete" required>
+                            <label class="form-check-label" for="confirmDelete">
+                                我确认删除账户，并了解此操作不可恢复
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-danger" id="confirmDeleteBtn">
+                        <i class="fas fa-trash me-2"></i>确认删除
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../lib/bootstrap.min.js"></script>
+    <script src="../lib/crypto-js.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/core/StorageManager.js"></script>
+    <script src="../js/core/AuthService.js"></script>
+    <script src="../js/core/ProductService.js"></script>
+    <script src="../js/core/FittingService.js"></script>
+    <script src="../js/core/Utils.js"></script>
+    <script src="../assets/data/init-data.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/pages/user/common.js"></script>
+    <script src="../js/pages/user/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>客户搭配中心 - 服装智能搭配系统</title>
+    <link rel="stylesheet" href="../lib/bootstrap.min.css">
+    <link rel="stylesheet" href="../lib/fontawesome-all.min.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <i class="fas fa-tshirt"></i> 服装智能搭配系统
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">搭配中心</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="history.html">搭配历史</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="profile.html">个人中心</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                            <img src="../assets/data/images/英雄大国标.png" alt="用户头像" class="rounded-circle me-2" width="30" height="30">
+                            <span id="navUsername">用户</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>个人资料</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>设置</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logoutBtn"><i class="fas fa-sign-out-alt me-2"></i>退出登录</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容区 -->
+    <div class="container py-4">
+        <!-- 页面标题 -->
+        <div class="text-center mb-5">
+            <h1 class="display-5 fw-bold">智能搭配中心</h1>
+            <p class="lead text-muted">选择商品，创建您的专属搭配方案</p>
+        </div>
+
+        <!-- 搭配区域布局 -->
+        <div class="row g-4">
+            <!-- 左侧：商品筛选和浏览 -->
+            <div class="col-lg-8">
+                <!-- 筛选器 -->
+                <div class="filter-panel mb-4">
+                    <div class="filter-section">
+                        <div class="filter-title d-flex justify-content-between align-items-center">
+                            <span><i class="fas fa-filter me-2"></i>商品筛选</span>
+                            <button class="btn btn-sm btn-outline-secondary" id="resetFilters">
+                                <i class="fas fa-undo"></i> 重置
+                            </button>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-3">
+                                <label class="form-label small">分类</label>
+                                <select class="form-select form-select-sm" id="categoryFilter">
+                                    <option value="">所有分类</option>
+                                    <option value="top">上装</option>
+                                    <option value="bottom">下装</option>
+                                    <option value="shoes">鞋子</option>
+                                    <option value="accessories">配饰</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small">颜色</label>
+                                <select class="form-select form-select-sm" id="colorFilter">
+                                    <option value="">所有颜色</option>
+                                    <option value="白色">白色</option>
+                                    <option value="黑色">黑色</option>
+                                    <option value="蓝色">蓝色</option>
+                                    <option value="红色">红色</option>
+                                    <option value="绿色">绿色</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small">风格</label>
+                                <select class="form-select form-select-sm" id="styleFilter">
+                                    <option value="">所有风格</option>
+                                    <option value="正式">正式</option>
+                                    <option value="休闲">休闲</option>
+                                    <option value="运动">运动</option>
+                                    <option value="商务">商务</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small">季节</label>
+                                <select class="form-select form-select-sm" id="seasonFilter">
+                                    <option value="">所有季节</option>
+                                    <option value="春季">春季</option>
+                                    <option value="夏季">夏季</option>
+                                    <option value="秋季">秋季</option>
+                                    <option value="冬季">冬季</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <div class="filter-title">
+                            <span><i class="fas fa-search me-2"></i>搜索商品</span>
+                        </div>
+                        <div class="search-box">
+                            <i class="fas fa-search search-icon"></i>
+                            <input type="text" class="search-input" id="searchInput" placeholder="搜索商品名称、品牌...">
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <div class="filter-title">
+                            <span><i class="fas fa-tag me-2"></i>价格范围</span>
+                        </div>
+                        <div class="price-range">
+                            <div class="row align-items-center g-2">
+                                <div class="col">
+                                    <input type="number" class="form-control form-control-sm" id="minPrice" placeholder="最低价">
+                                </div>
+                                <div class="col-auto">-</div>
+                                <div class="col">
+                                    <input type="number" class="form-control form-control-sm" id="maxPrice" placeholder="最高价">
+                                </div>
+                                <div class="col-auto">
+                                    <button class="btn btn-sm btn-primary" id="applyPriceFilter">应用</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 商品展示区域 -->
+                <div class="products-section">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0">商品列表</h5>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="text-muted">排序:</span>
+                            <select class="form-select form-select-sm" id="sortBy" style="width: auto;">
+                                <option value="created_at">最新</option>
+                                <option value="price_asc">价格升序</option>
+                                <option value="price_desc">价格降序</option>
+                                <option value="name">名称</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="products-grid" id="productsGrid">
+                        <div class="text-center py-5">
+                            <i class="fas fa-spinner fa-spin fa-3x text-muted"></i>
+                            <p class="mt-3 text-muted">正在加载商品数据...</p>
+                        </div>
+                    </div>
+
+                    <!-- 加载更多按钮 -->
+                    <div class="text-center mt-4">
+                        <button class="btn btn-outline-primary" id="loadMoreBtn" style="display: none;">
+                            <i class="fas fa-plus me-2"></i>加载更多
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧：搭配区域和推荐 -->
+            <div class="col-lg-4">
+                <!-- 搭配区域 -->
+                <div class="sticky-top" style="top: 20px;">
+                    <div class="card mb-4">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-magic me-2"></i>我的搭配
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <!-- 搭配区域 -->
+                            <div class="fitting-area mb-3" id="fittingArea">
+                                <div class="fitting-placeholder">
+                                    <i class="fas fa-plus-circle fa-3x text-muted mb-3"></i>
+                                    <p class="text-muted">点击商品添加到搭配</p>
+                                    <small class="text-muted">支持上装、下装、鞋子搭配</small>
+                                </div>
+                            </div>
+
+                            <!-- 搭配操作按钮 -->
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-success" id="getRecommendationsBtn" disabled>
+                                    <i class="fas fa-lightbulb me-2"></i>获取推荐
+                                </button>
+                                <button class="btn btn-primary" id="saveFittingBtn" disabled>
+                                    <i class="fas fa-save me-2"></i>保存搭配
+                                </button>
+                                <button class="btn btn-outline-secondary" id="clearFittingBtn" disabled>
+                                    <i class="fas fa-trash me-2"></i>清空搭配
+                                </button>
+                            </div>
+
+                            <!-- 搭配统计 -->
+                            <div class="mt-3">
+                                <div class="row text-center">
+                                    <div class="col-4">
+                                        <div class="small text-muted">商品数量</div>
+                                        <div class="fw-bold" id="itemCount">0</div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="small text-muted">搭配分数</div>
+                                        <div class="fw-bold text-primary" id="fittingScore">-</div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="small text-muted">总价</div>
+                                        <div class="fw-bold text-success" id="totalPrice">¥0</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 智能推荐 -->
+                    <div class="card mb-4" id="recommendationsCard" style="display: none;">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-star me-2"></i>智能推荐
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="recommendation-list" id="recommendationList">
+                                <!-- 推荐商品将动态生成 -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 搭配历史记录 -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-history me-2"></i>最近搭配
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="recent-fittings" id="recentFittings">
+                                <div class="text-center py-3">
+                                    <i class="fas fa-clock fa-2x text-muted"></i>
+                                    <p class="mt-2 text-muted small">暂无搭配记录</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer text-center">
+                            <a href="history.html" class="btn btn-outline-primary btn-sm">
+                                查看全部搭配
+                                <i class="fas fa-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 保存搭配模态框 -->
+    <div class="modal fade" id="saveFittingModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">保存搭配方案</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="saveFittingForm">
+                        <div class="mb-3">
+                            <label for="fittingName" class="form-label">搭配名称 *</label>
+                            <input type="text" class="form-control" id="fittingName" required
+                                   placeholder="为您的搭配起个名字">
+                            <div class="invalid-feedback">请输入搭配名称</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="fittingOccasion" class="form-label">适用场合</label>
+                            <select class="form-select" id="fittingOccasion">
+                                <option value="">请选择场合</option>
+                                <option value="商务">商务</option>
+                                <option value="休闲">休闲</option>
+                                <option value="约会">约会</option>
+                                <option value="运动">运动</option>
+                                <option value="聚会">聚会</option>
+                                <option value="日常">日常</option>
+                                <option value="正式场合">正式场合</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="fittingNotes" class="form-label">搭配说明</label>
+                            <textarea class="form-control" id="fittingNotes" rows="3"
+                                      placeholder="记录搭配心得或说明..."></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">搭配标签</label>
+                            <div class="tag-options" id="fittingTags">
+                                <button type="button" class="tag-option" data-tag="春装">春装</button>
+                                <button type="button" class="tag-option" data-tag="夏装">夏装</button>
+                                <button type="button" class="tag-option" data-tag="秋装">秋装</button>
+                                <button type="button" class="tag-option" data-tag="冬装">冬装</button>
+                                <button type="button" class="tag-option" data-tag="正装">正装</button>
+                                <button type="button" class="tag-option" data-tag="休闲">休闲</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" id="confirmSaveBtn">
+                        <i class="fas fa-save me-2"></i>保存搭配
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 商品详情模态框 -->
+    <div class="modal fade" id="productDetailModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">商品详情</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="product-detail-content" id="productDetailContent">
+                        <!-- 商品详情内容将动态生成 -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                    <button type="button" class="btn btn-primary" id="addToFittingBtn">
+                        <i class="fas fa-plus me-2"></i>添加到搭配
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../lib/bootstrap.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/core/StorageManager.js"></script>
+    <script src="../js/core/AuthService.js"></script>
+    <script src="../js/core/ProductService.js"></script>
+    <script src="../js/core/FittingService.js"></script>
+    <script src="../js/core/Utils.js"></script>
+    <script src="../assets/data/init-data.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/pages/user/common.js"></script>
+    <script src="../js/pages/user/fitting.js"></script>
+</body>
+</html>

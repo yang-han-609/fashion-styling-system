@@ -1,0 +1,602 @@
+/* 服装智能搭配与管理系统 - 响应式样式 */
+
+/* 基础响应式断点 */
+:root {
+  --breakpoint-xs: 0;
+  --breakpoint-sm: 576px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 992px;
+  --breakpoint-xl: 1200px;
+  --breakpoint-xxl: 1400px;
+}
+
+/* 容器响应式调整 */
+@media (min-width: 576px) {
+  .container {
+    padding: 0 24px;
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 32px;
+  }
+}
+
+@media (min-width: 992px) {
+  .container {
+    padding: 0 40px;
+  }
+}
+
+/* 超小屏幕 (手机) */
+@media (max-width: 575.98px) {
+  /* 导航栏调整 */
+  .navbar-brand {
+    font-size: 1rem;
+  }
+
+  .navbar-nav {
+    text-align: center;
+  }
+
+  .navbar-nav .nav-item {
+    margin-bottom: 8px;
+  }
+
+  /* 英雄区域调整 */
+  .hero-section {
+    padding: 80px 0 60px;
+  }
+
+  .hero-content {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+  }
+
+  .hero-image {
+    margin-top: 30px;
+  }
+
+  /* 按钮响应式 */
+  .btn-lg {
+    padding: 12px 20px;
+    font-size: 1rem;
+  }
+
+  .d-flex.gap-3 {
+    flex-direction: column;
+    gap: 12px !important;
+  }
+
+  .d-flex.gap-3 .btn {
+    width: 100%;
+  }
+
+  /* 功能特色卡片 */
+  .feature-card {
+    padding: 24px 16px;
+  }
+
+  .feature-icon {
+    width: 60px;
+    height: 60px;
+  }
+
+  .feature-icon i {
+    font-size: 2rem;
+  }
+
+  /* 网格系统调整 */
+  .grid-2, .grid-3, .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  /* 表单调整 */
+  .input-group {
+    flex-direction: column;
+  }
+
+  .input-group .form-control {
+    border-radius: var(--border-radius-md);
+  }
+
+  .input-group .input-group-text {
+    border-radius: var(--border-radius-md);
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .input-group .btn {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    margin-top: -1px;
+  }
+
+  /* 商品卡片调整 */
+  .product-card {
+    margin-bottom: 20px;
+  }
+
+  .product-actions {
+    flex-direction: column;
+  }
+
+  .product-actions .btn {
+    width: 100%;
+  }
+
+  /* 搭配区域调整 */
+  .fitting-items {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+  }
+
+  /* 推荐卡片调整 */
+  .recommendation-items {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .recommendation-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .recommendation-item img {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+  }
+
+  /* 筛选面板调整 */
+  .filter-panel {
+    margin-bottom: 20px;
+  }
+
+  .filter-section {
+    margin-bottom: 20px;
+  }
+
+  /* 统计卡片调整 */
+  .stats-card {
+    margin-bottom: 20px;
+  }
+
+  /* 表格响应式 */
+  .table-responsive-stack {
+    display: block;
+  }
+
+  .table-responsive-stack thead {
+    display: none;
+  }
+
+  .table-responsive-stack tbody,
+  .table-responsive-stack tr,
+  .table-responsive-stack td {
+    display: block;
+    width: 100% !important;
+  }
+
+  .table-responsive-stack tr {
+    border: 1px solid var(--light-gray);
+    border-radius: var(--border-radius-md);
+    margin-bottom: 16px;
+    padding: 16px;
+  }
+
+  .table-responsive-stack td {
+    border: none;
+    padding: 8px 0 !important;
+    position: relative;
+    padding-left: 50% !important;
+  }
+
+  .table-responsive-stack td:before {
+    content: attr(data-label) ": ";
+    position: absolute;
+    left: 0;
+    width: 45%;
+    font-weight: var(--font-weight-medium);
+    color: var(--dark-gray);
+  }
+
+  /* 分页调整 */
+  .pagination-wrapper {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+
+  .pagination-controls {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* 图片预览调整 */
+  .image-preview {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 12px;
+  }
+
+  /* 操作按钮调整 */
+  .action-buttons {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .action-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* 消息提示调整 */
+  .message-toast {
+    left: 20px;
+    right: 20px;
+    min-width: auto;
+  }
+
+  /* 模态框调整 */
+  .modal-dialog {
+    margin: 16px;
+  }
+
+  .modal-body {
+    padding: 20px;
+  }
+
+  /* 页面标题调整 */
+  .display-1 { font-size: 2.5rem; }
+  .display-2 { font-size: 2.25rem; }
+  .display-3 { font-size: 2rem; }
+  .display-4 { font-size: 1.75rem; }
+  .display-5 { font-size: 1.5rem; }
+  .display-6 { font-size: 1.25rem; }
+}
+
+/* 小屏幕 (平板手机) */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  /* 英雄区域 */
+  .hero-content h1 {
+    font-size: 2.5rem;
+  }
+
+  /* 功能特色网格 */
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* 商品网格 */
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* 搭配区域网格 */
+  .fitting-items {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 中等屏幕 (平板) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  /* 导航栏调整 */
+  .navbar-expand-lg .navbar-nav {
+    flex-direction: row;
+  }
+
+  /* 英雄区域 */
+  .hero-content h1 {
+    font-size: 3rem;
+  }
+
+  /* 功能特色网格 */
+  .grid-4 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* 商品网格 */
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* 管理后台布局 */
+  .admin-layout {
+    grid-template-columns: 200px 1fr;
+  }
+
+  .admin-sidebar {
+    padding: 20px 16px;
+  }
+
+  /* 筛选面板 */
+  .filter-panel {
+    width: 280px;
+  }
+}
+
+/* 大屏幕 (桌面) */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  /* 商品网格 */
+  .product-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* 搭配区域网格 */
+  .fitting-items {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* 推荐商品网格 */
+  .recommendation-items {
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  }
+}
+
+/* 超大屏幕 (大桌面) */
+@media (min-width: 1200px) {
+  /* 商品网格 */
+  .product-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  /* 搭配区域网格 */
+  .fitting-items {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* 推荐商品网格 */
+  .recommendation-items {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+
+  /* 管理后台布局 */
+  .admin-layout {
+    grid-template-columns: 280px 1fr;
+  }
+
+  .admin-content {
+    max-width: none;
+  }
+}
+
+/* 管理后台响应式 */
+@media (max-width: 991.98px) {
+  .admin-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: -280px;
+    width: 280px;
+    height: 100vh;
+    z-index: 1050;
+    transition: left 0.3s ease;
+    background: var(--primary-color);
+  }
+
+  .admin-sidebar.active {
+    left: 0;
+  }
+
+  .admin-content {
+    margin-left: 0;
+  }
+
+  .admin-mobile-toggle {
+    display: block;
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1051;
+    background: var(--primary-color);
+    color: var(--white);
+    border: none;
+    border-radius: var(--border-radius-md);
+    padding: 10px 15px;
+    cursor: pointer;
+  }
+
+  .admin-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1040;
+  }
+
+  .admin-overlay.active {
+    display: block;
+  }
+}
+
+@media (min-width: 992px) {
+  .admin-mobile-toggle,
+  .admin-overlay {
+    display: none !important;
+  }
+}
+
+/* 打印样式 */
+@media print {
+  /* 隐藏不必要元素 */
+  .navbar,
+  .admin-sidebar,
+  .btn,
+  .pagination,
+  .modal,
+  .message-toast {
+    display: none !important;
+  }
+
+  /* 调整容器 */
+  .container {
+    max-width: none;
+    padding: 0;
+  }
+
+  /* 调整卡片 */
+  .card {
+    border: 1px solid var(--dark-gray);
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  /* 调整表格 */
+  .table {
+    font-size: 12px;
+  }
+
+  /* 确保图片正确显示 */
+  img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  /* 调整文本颜色 */
+  body {
+    color: var(--dark-gray);
+    background: var(--white);
+  }
+
+  /* 页面分页控制 */
+  .page-break {
+    page-break-before: always;
+  }
+
+  .avoid-page-break {
+    page-break-inside: avoid;
+  }
+}
+
+/* 高对比度模式支持 */
+@media (prefers-contrast: high) {
+  :root {
+    --primary-color: #000000;
+    --secondary-color: #0000ff;
+    --light-gray: #e0e0e0;
+    --dark-gray: #000000;
+    --white: #ffffff;
+  }
+
+  .btn {
+    border: 2px solid;
+  }
+
+  .card {
+    border: 2px solid var(--dark-gray);
+  }
+
+  .form-control {
+    border: 2px solid var(--dark-gray);
+  }
+}
+
+/* 减少动画模式支持 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 深色模式支持 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --white: #1a1a1a;
+    --light-gray: #2d2d2d;
+    --medium-gray: #b0b0b0;
+    --dark-gray: #e0e0e0;
+    --primary-color: #4a90e2;
+    --secondary-color: #5cb85c;
+  }
+
+  body {
+    background-color: var(--white);
+    color: var(--dark-gray);
+  }
+
+  .card {
+    background: var(--white);
+    color: var(--dark-gray);
+  }
+
+  .form-control {
+    background: var(--light-gray);
+    color: var(--dark-gray);
+    border-color: var(--medium-gray);
+  }
+
+  .navbar {
+    background: var(--primary-color) !important;
+  }
+}
+
+/* 横屏模式调整 */
+@media (orientation: landscape) and (max-height: 500px) {
+  .hero-section {
+    min-height: auto;
+    padding: 40px 0;
+  }
+
+  .navbar {
+    padding: 8px 0;
+  }
+
+  .modal-dialog {
+    margin: 8px;
+    max-height: 90vh;
+  }
+
+  .modal-body {
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+}
+
+/* 触摸设备优化 */
+@media (hover: none) and (pointer: coarse) {
+  .btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .product-tag,
+  .tag-option {
+    min-height: 40px;
+    padding: 8px 16px;
+  }
+
+  .fitting-item-remove,
+  .image-preview-remove {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    min-width: 20px;
+    min-height: 20px;
+  }
+}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户登录 - 服装智能搭配系统</title>
+    <link rel="stylesheet" href="./lib/bootstrap.min.css">
+    <link rel="stylesheet" href="./lib/fontawesome-all.min.css">
+    <link rel="stylesheet" href="./css/main.css">
+    <link rel="stylesheet" href="./css/components.css">
+</head>
+<body class="bg-light">
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-tshirt"></i> 服装智能搭配系统
+            </a>
+        </div>
+    </nav>
+
+    <!-- 登录表单 -->
+    <div class="container">
+        <div class="row justify-content-center align-items-center min-vh-100 py-5">
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow-lg">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-user-circle fa-4x text-primary mb-3"></i>
+                            <h3>用户登录</h3>
+                            <p class="text-muted">请输入您的账户信息</p>
+                        </div>
+
+                        <form id="loginForm">
+                            <div class="mb-3">
+                                <label for="username" class="form-label">用户名</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                    <input type="text" class="form-control" id="username"
+                                           placeholder="请输入用户名" required>
+                                </div>
+                                <div class="invalid-feedback">请输入有效的用户名</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="password" class="form-label">密码</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                    <input type="password" class="form-control" id="password"
+                                           placeholder="请输入密码" required>
+                                    <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="invalid-feedback">请输入密码</div>
+                            </div>
+
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="rememberMe">
+                                <label class="form-check-label" for="rememberMe">
+                                    记住登录状态
+                                </label>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-sign-in-alt"></i> 登录
+                                </button>
+                            </div>
+
+                            <div class="mt-3 text-center">
+                                <a href="#" class="text-decoration-none">忘记密码？</a>
+                            </div>
+                        </form>
+
+                        <div class="mt-4 text-center">
+                            <p class="mb-0">还没有账户？ <a href="register.html" class="text-decoration-none">立即注册</a></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 演示账户信息 -->
+                <div class="mt-4">
+                    <div class="card">
+                        <div class="card-header bg-info text-white">
+                            <h6 class="mb-0"><i class="fas fa-info-circle"></i> 演示账户</h6>
+                        </div>
+                        <div class="card-body">
+                            <small>
+                                <strong>管理员：</strong> admin / admin123<br>
+                                <strong>普通用户：</strong> user / user123
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 消息提示模态框 -->
+    <div class="modal fade" id="messageModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="messageModalTitle">提示</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="messageModalBody">
+                    消息内容
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">确定</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="lib/bootstrap.min.js"></script>
+    <script src="lib/crypto-js.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/core/StorageManager.js"></script>
+    <script src="js/core/AuthService.js"></script>
+    <script src="js/core/Utils.js"></script>
+    <script src="assets/data/init-data.js"></script>
+    <script src="js/pages/login.js"></script>
+</body>
+</html>
